@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curadoria de Looks — Look Casual Chic</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & DM Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        charcoal: '#1C1917',
+                        taupe: '#8C7A6B',
+                        sand: '#EAE4DC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1917;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Barra de rolagem discreta para o painel de personalização */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D6CFC7;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal min-h-screen flex flex-col selection:bg-taupe/20 selection:text-charcoal">
+
+    <!-- ===================================================================== -->
+    <!-- CABEÇALHO MINIMALISTA                                                 -->
+    <!-- ===================================================================== -->
+    <header class="bg-cream/90 backdrop-blur-md border-b border-sand sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Marca & Tagline -->
+            <div class="min-w-0">
+                <a href="#" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-charcoal block leading-tight">
+                    Curadoria de Looks
+                </a>
+                <p class="text-[11px] sm:text-xs text-taupe tracking-wide truncate">
+                    Achadinhos &amp; inspirações do dia a dia
+                </p>
+            </div>
+
+            <!-- Seletor de Look (Pill) -->
+            <div class="shrink-0">
+                <span id="headerLookPill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sand text-xs font-medium text-charcoal shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-taupe"></span>
+                    <span id="headerLookPillText">Look 01: Casual Chic</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL (Mobile: pilha vertical | Desktop: 2 colunas)      -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- COLUNA ESQUERDA: FOTO DO LOOK PRINCIPAL (Sticky no Desktop) -->
+            <section class="lg:col-span-5 lg:sticky lg:top-28">
+                <div class="bg-white rounded-3xl border border-sand overflow-hidden shadow-sm">
+                    <!-- Container da Imagem do Look (Proporção 3:4 ideal para Pinterest) -->
+                    <div id="mainLookImageContainer" class="relative w-full aspect-[3/4] bg-[#F3EFE9] overflow-hidden">
+                        <!-- Renderizado via JavaScript -->
+                    </div>
+
+                    <!-- Título e Descrição do Look -->
+                    <div class="p-5 sm:p-6">
+                        <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-taupe font-semibold mb-2">
+                            <span>Shop the Look</span>
+                            <span>•</span>
+                            <span id="itemCountBadge">5 peças</span>
+                        </div>
+                        <h1 id="lookTitle" class="font-serif text-2xl sm:text-[26px] font-semibold text-charcoal leading-snug">
+                            Look Casual Chic — Básico &amp; Elegante
+                        </h1>
+                        <p id="lookDescription" class="text-sm text-charcoal/70 mt-2 leading-relaxed">
+                            Combinação atemporal com tricô off-white, jeans wide leg escuro e acessórios pretos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUNA DIREITA: LISTA DE PEÇAS COMPRÁVEIS -->
+            <section class="lg:col-span-7">
+                <div class="flex items-end justify-between mb-4 sm:mb-5 px-1">
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                            Peças deste Look
+                        </h2>
+                        <p class="text-xs sm:text-sm text-taupe mt-0.5">
+                            Toque em qualquer item para ver detalhes e comprar na loja
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Lista de Cards -->
+                <div id="itemsList" class="space-y-3.5 sm:space-y-4">
+                    <!-- Renderizado via JavaScript -->
+                </div>
+
+                <!-- Dica discreta abaixo dos cards -->
+                <div class="mt-6 rounded-2xl bg-white/70 border border-sand p-4 flex items-start gap-3 text-xs text-charcoal/70">
+                    <svg class="w-4 h-4 text-taupe shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p class="leading-relaxed">
+                        Os preços e a disponibilidade podem variar conforme o estoque de cada loja parceira. Salve este link nos favoritos para consultar depois.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ LIMPO + BOTÃO DE PERSONALIZAÇÃO                                -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-sand bg-white/60 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="space-y-1">
+                <p class="text-xs text-charcoal/70">
+                    Alguns links são de afiliada — você não paga nada a mais por isso.
+                </p>
+                <p class="text-[11px] text-taupe">
+                    © 2026 Curadoria de Looks. Todos os direitos reservados.
+                </p>
+            </div>
+
+            <!-- Botão discreto para abrir o painel de edição -->
+            <button id="openEditorBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-sand bg-white hover:border-taupe text-xs font-medium text-charcoal/80 hover:text-charcoal transition cursor-pointer shadow-sm">
+                <svg class="w-3.5 h-3.5 text-taupe" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                Personalizar Links e Fotos
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- PAINEL SLIDE-OVER DE PERSONALIZAÇÃO                                   -->
+    <!-- ===================================================================== -->
+    <div id="editorOverlay" class="fixed inset-0 bg-charcoal/40 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+
+    <aside id="editorPanel" aria-label="Personalizar Links e Fotos"
+        class="fixed top-0 right-0 h-full w-full max-w-lg bg-cream border-l border-sand shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cabeçalho do Painel -->
+        <div class="px-5 py-4 bg-white border-b border-sand flex items-center justify-between gap-3 shrink-0">
+            <div>
+                <h2 class="font-serif text-lg font-semibold text-charcoal">Personalizar Links e Fotos</h2>
+                <p class="text-xs text-taupe">Edite em tempo real e copie o JSON para salvar no código</p>
+            </div>
+            <button id="closeEditorBtn" type="button" aria-label="Fechar painel"
+                class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-charcoal/70 hover:text-charcoal hover:bg-cream transition cursor-pointer">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Corpo rolável do Painel -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-6">
+            <!-- Seção: Look Principal -->
+            <div class="bg-white rounded-2xl border border-sand p-4 space-y-3.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-taupe">Look Principal</h3>
+
+                <div>
+                    <label for="editPill" class="block text-xs font-medium text-charcoal/80 mb-1">Etiqueta do Topo</label>
+                    <input id="editPill" type="text"
+                        class="w-full px-3 py-2 text-sm rounded-xl border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                </div>
+
+                <div>
+                    <label for="editTitle" class="block text-xs font-medium text-charcoal/80 mb-1">Título do Look</label>
+                    <input id="editTitle" type="text"
+                        class="w-full px-3 py-2 text-sm rounded-xl border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                </div>
+
+                <div>
+                    <label for="editDescription" class="block text-xs font-medium text-charcoal/80 mb-1">Descrição Curta</label>
+                    <textarea id="editDescription" rows="2"
+                        class="w-full px-3 py-2 text-sm rounded-xl border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none resize-none"></textarea>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <label class="block text-xs font-medium text-charcoal/80">Foto do Look Principal</label>
+                    <input id="editMainImgUrl" type="url" placeholder="Cole a URL da imagem ou envie um arquivo abaixo"
+                        class="w-full px-3 py-2 text-xs rounded-xl border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cream border border-sand hover:border-taupe text-xs font-medium text-charcoal cursor-pointer transition">
+                        <svg class="w-3.5 h-3.5 text-taupe" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg>
+                        Escolher foto do computador/celular
+                        <input id="editMainImgFile" type="file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Seção: Peças Individuais -->
+            <div class="space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-taupe px-1">Peças do Look (Links de Afiliada)</h3>
+                <div id="editorItemsContainer" class="space-y-3">
+                    <!-- Inputs gerados via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé fixo do Painel -->
+        <div class="p-4 bg-white border-t border-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+            <button id="copyJsonBtn" type="button"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-charcoal/90 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyJsonLabel">Copiar JSON (LOOK_DATA)</span>
+            </button>
+            <button id="doneEditorBtn" type="button"
+                class="px-4 py-2.5 rounded-xl border border-sand bg-cream hover:bg-sand/40 text-xs sm:text-sm font-medium text-charcoal transition cursor-pointer">
+                Concluir
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast de feedback discreto (substitui qualquer alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+        Configuração copiada!
+    </div>
+
+    <script>
+        // =========================================================================
+        // DADOS DO LOOK (EDITE AQUI SEUS LINKS E IMAGENS ANTES DE PUBLICAR)
+        // =========================================================================
+        const LOOK_DATA = {
+            pill: "Look 01: Casual Chic",
+            title: "Look Casual Chic — Básico & Elegante",
+            description: "Combinação atemporal com tricô off-white, jeans wide leg escuro e acessórios pretos.",
+            // Cole a URL da sua foto do look (ex: "./look-01.jpg" ou link hospedado).
+            // Deixe "" (vazio) para exibir o placeholder editorial padrão.
+            mainImage: "",
+            items: [
+                {
+                    id: "sueter",
+                    title: "Suéter Tricô Off-White",
+                    store: "SHEIN",
+                    note: "Modelagem ampla e confortável",
+                    url: "https://br.shein.com/", // Substitua pelo seu link de afiliada
+                    image: "", // Cole a URL da foto da peça ou deixe "" para o ícone minimalista
+                    iconType: "sweater"
+                },
+                {
+                    id: "jeans",
+                    title: "Calça Jeans Wide Leg Escura",
+                    store: "SHEIN",
+                    note: "Cintura alta com caimento reto",
+                    url: "https://br.shein.com/", // Substitua pelo seu link de afiliada
+                    image: "",
+                    iconType: "jeans"
+                },
+                {
+                    id: "bolsa",
+                    title: "Bolsa de Ombro Trançada Preta",
+                    store: "Shopee",
+                    note: "Textura artesanal, cabe tudo no dia a dia",
+                    url: "https://shopee.com.br/", // Substitua pelo seu link de afiliada
+                    image: "",
+                    iconType: "bag"
+                },
+                {
+                    id: "sapatilha",
+                    title: "Sapatilha Bico Fino Preta",
+                    store: "SHEIN",
+                    note: "Clássica, elegante e super versátil",
+                    url: "https://br.shein.com/", // Substitua pelo seu link de afiliada
+                    image: "",
+                    iconType: "flats"
+                },
+                {
+                    id: "oculos",
+                    title: "Óculos de Sol Oval Preto",
+                    store: "Shopee",
+                    note: "Design retrô minimalista com proteção UV",
+                    url: "https://shopee.com.br/", // Substitua pelo seu link de afiliada
+                    image: "",
+                    iconType: "sunglasses"
+                }
+            ]
+        };
+
+        // =========================================================================
+        // PLACEHOLDERS SVG MINIMALISTAS (Para ficar bonito desde o primeiro segundo)
+        // =========================================================================
+        function getMainLookPlaceholderSVG() {
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#F5F1EB] to-[#EDE6DC]">
+                    <svg class="w-44 h-44 text-taupe/70 mb-4" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Moldura editorial sutil -->
+                        <rect x="14" y="14" width="172" height="172" rx="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
+                        <!-- Suéter flat-lay estilizado -->
+                        <path d="M72 52C78 58 92 58 98 52L120 62L134 94L118 100L110 78V110H60V78L52 100L36 94L50 62L72 52Z" fill="#FAF8F5" stroke="#8C7A6B" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Calça wide leg -->
+                        <path d="M78 112H126L134 168H108L102 134L96 168H70L78 112Z" fill="#292524" fill-opacity="0.12" stroke="#8C7A6B" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Óculos -->
+                        <ellipse cx="144" cy="54" rx="10" ry="5.5" stroke="#8C7A6B" stroke-width="1.6"/>
+                        <ellipse cx="166" cy="54" rx="10" ry="5.5" stroke="#8C7A6B" stroke-width="1.6"/>
+                        <path d="M154 54H156" stroke="#8C7A6B" stroke-width="1.6"/>
+                        <!-- Bolsa -->
+                        <path d="M36 128C36 118 44 114 48 114C52 114 60 118 60 128" stroke="#8C7A6B" stroke-width="1.6"/>
+                        <rect x="32" y="128" width="32" height="28" rx="8" fill="#8C7A6B" fill-opacity="0.15" stroke="#8C7A6B" stroke-width="1.6"/>
+                    </svg>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sand text-[11px] font-semibold uppercase tracking-widest text-charcoal">
+                        Foto do Look Principal
+                    </span>
+                    <p class="text-xs text-taupe mt-2 max-w-[220px]">
+                        Troque esta imagem em "Personalizar Links e Fotos" no rodapé
+                    </p>
+                </div>
+            `;
+        }
+
+        function getItemIconSVG(type) {
+            const icons = {
+                sweater: `
+                    <svg class="w-10 h-10 text-taupe" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 11C20 14 28 14 30 11L39 15L43 29L36 31L33 21V37H15V21L12 31L5 29L9 15L18 11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`,
+                jeans: `
+                    <svg class="w-10 h-10 text-taupe" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 9H34L38 39H27L24 22L21 39H10L14 9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 14H34" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>`,
+                bag: `
+                    <svg class="w-10 h-10 text-taupe" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 19V15C17 11.134 20.134 8 24 8C27.866 8 31 11.134 31 15V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M11 19H37L35 37C34.8 38.7 33.4 40 31.7 40H16.3C14.6 40 13.2 38.7 13 37L11 19Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>`,
+                flats: `
+                    <svg class="w-10 h-10 text-taupe" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 29C8 24 11 20 15 20C17 24 23 26 30 26C35 26 40 28 41 31C41.5 32.5 40 34 38 34H11C9.3 34 8 32.7 8 31V29Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>`,
+                sunglasses: `
+                    <svg class="w-10 h-10 text-taupe" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="15" cy="25" rx="7" ry="4.5" stroke="currentColor" stroke-width="1.8"/>
+                        <ellipse cx="33" cy="25" rx="7" ry="4.5" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M22 25H26" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M8 24L11 18M40 24L37 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>`
+            };
+            return `
+                <div class="w-full h-full flex items-center justify-center bg-[#F5F1EB]">
+                    ${icons[type] || icons.sweater}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO DA PÁGINA
+        // =========================================================================
+        function renderPage() {
+            // Cabeçalho e detalhes do look
+            document.getElementById('headerLookPillText').textContent = LOOK_DATA.pill;
+            document.getElementById('lookTitle').textContent = LOOK_DATA.title;
+            document.getElementById('lookDescription').textContent = LOOK_DATA.description;
+            document.getElementById('itemCountBadge').textContent = `${LOOK_DATA.items.length} peças`;
+
+            // Foto principal do look
+            const mainImgContainer = document.getElementById('mainLookImageContainer');
+            if (LOOK_DATA.mainImage && LOOK_DATA.mainImage.trim() !== '') {
+                mainImgContainer.innerHTML = `
+                    <img src="${LOOK_DATA.mainImage}" alt="${LOOK_DATA.title}"
+                        class="w-full h-full object-cover object-center"
+                        onerror="this.parentElement.innerHTML = getMainLookPlaceholderSVG()">
+                `;
+            } else {
+                mainImgContainer.innerHTML = getMainLookPlaceholderSVG();
+            }
+
+            // Lista de peças compráveis
+            const itemsList = document.getElementById('itemsList');
+            itemsList.innerHTML = LOOK_DATA.items.map((item, idx) => {
+                const thumbHTML = item.image && item.image.trim() !== ''
+                    ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = getItemIconSVG('${item.iconType}')">`
+                    : getItemIconSVG(item.iconType);
+
+                const safeUrl = item.url && item.url.trim() !== '' ? item.url : '#';
+
+                return `
+                    <article class="group bg-white rounded-2xl border border-sand hover:border-taupe/60 p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-3.5 sm:gap-4">
+                        <!-- Miniatura Quadrada -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-sand/80 shrink-0 bg-[#F5F1EB]">
+                            ${thumbHTML}
+                        </div>
+
+                        <!-- Informações da Peça -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream border border-sand text-taupe">
+                                    ${item.store || 'Loja'}
+                                </span>
+                                <span class="text-[11px] text-taupe/70">0${idx + 1}</span>
+                            </div>
+                            <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal leading-snug truncate">
+                                ${item.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal/65 mt-0.5 line-clamp-2">
+                                ${item.note}
+                            </p>
+                        </div>
+
+                        <!-- Botão Comprar -->
+                        <div class="shrink-0">
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-1 px-3.5 sm:px-4 py-2.5 rounded-xl bg-charcoal hover:bg-taupe text-white text-xs sm:text-sm font-medium transition-colors shadow-xs whitespace-nowrap">
+                                Comprar
+                                <span aria-hidden="true" class="text-[13px] leading-none">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // PAINEL DE PERSONALIZAÇÃO (Links, Títulos e Upload Local de Fotos)
+        // =========================================================================
+        const editorOverlay = document.getElementById('editorOverlay');
+        const editorPanel = document.getElementById('editorPanel');
+
+        function openEditor() {
+            populateEditorFields();
+            editorOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                editorPanel.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeEditor() {
+            editorPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                editorOverlay.classList.add('hidden');
+            }, 280);
+        }
+
+        function populateEditorFields() {
+            document.getElementById('editPill').value = LOOK_DATA.pill;
+            document.getElementById('editTitle').value = LOOK_DATA.title;
+            document.getElementById('editDescription').value = LOOK_DATA.description;
+            document.getElementById('editMainImgUrl').value = LOOK_DATA.mainImage.startsWith('data:') ? '' : LOOK_DATA.mainImage;
+
+            const container = document.getElementById('editorItemsContainer');
+            container.innerHTML = LOOK_DATA.items.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-sand p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-charcoal">Peça 0${idx + 1}</span>
+                        <span class="text-[11px] text-taupe">${item.store}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="col-span-2">
+                            <label class="block text-[11px] text-charcoal/70 mb-0.5">Nome da Peça</label>
+                            <input type="text" data-idx="${idx}" data-field="title" value="${item.title.replace(/"/g, '&quot;')}"
+                                class="item-field w-full px-2.5 py-1.5 text-xs rounded-lg border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-charcoal/70 mb-0.5">Loja</label>
+                            <input type="text" data-idx="${idx}" data-field="store" value="${item.store.replace(/"/g, '&quot;')}"
+                                class="item-field w-full px-2.5 py-1.5 text-xs rounded-lg border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-charcoal/70 mb-0.5">Descrição curta</label>
+                        <input type="text" data-idx="${idx}" data-field="note" value="${item.note.replace(/"/g, '&quot;')}"
+                            class="item-field w-full px-2.5 py-1.5 text-xs rounded-lg border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-charcoal/70 mb-0.5">Link de Afiliada</label>
+                        <input type="url" data-idx="${idx}" data-field="url" value="${item.url.replace(/"/g, '&quot;')}" placeholder="https://..."
+                            class="item-field w-full px-2.5 py-1.5 text-xs rounded-lg border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                    </div>
+                    <div class="pt-1 flex items-center gap-2">
+                        <input type="url" data-idx="${idx}" data-field="image" value="${item.image.startsWith('data:') ? '' : item.image.replace(/"/g, '&quot;')}" placeholder="URL da foto (opcional)"
+                            class="item-field flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-sand bg-cream/60 focus:bg-white focus:border-taupe outline-none">
+                        <label class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cream border border-sand hover:border-taupe text-[11px] font-medium text-charcoal cursor-pointer transition">
+                            Foto
+                            <input type="file" accept="image/*" data-idx="${idx}" class="item-file hidden">
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+
+            // Listeners para os campos das peças
+            container.querySelectorAll('.item-field').forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const idx = parseInt(e.target.dataset.idx, 10);
+                    const field = e.target.dataset.field;
+                    LOOK_DATA.items[idx][field] = e.target.value;
+                    renderPage();
+                });
+            });
+
+            // Listeners para upload local de imagem de cada peça
+            container.querySelectorAll('.item-file').forEach(fileInput => {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const idx = parseInt(e.target.dataset.idx, 10);
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        LOOK_DATA.items[idx].image = ev.target.result;
+                        renderPage();
+                        showToast('Foto da peça atualizada!');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+        }
+
+        // Listeners dos campos do Look Principal
+        document.getElementById('editPill').addEventListener('input', (e) => { LOOK_DATA.pill = e.target.value; renderPage(); });
+        document.getElementById('editTitle').addEventListener('input', (e) => { LOOK_DATA.title = e.target.value; renderPage(); });
+        document.getElementById('editDescription').addEventListener('input', (e) => { LOOK_DATA.description = e.target.value; renderPage(); });
+        document.getElementById('editMainImgUrl').addEventListener('input', (e) => { LOOK_DATA.mainImage = e.target.value; renderPage(); });
+
+        document.getElementById('editMainImgFile').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                LOOK_DATA.mainImage = ev.target.result;
+                renderPage();
+                showToast('Foto do look principal atualizada!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Botões de abrir/fechar
+        document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+        document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+        document.getElementById('doneEditorBtn').addEventListener('click', closeEditor);
+        editorOverlay.addEventListener('click', closeEditor);
+
+        // Copiar JSON atualizado (compatível com iFrame via execCommand)
+        document.getElementById('copyJsonBtn').addEventListener('click', () => {
+            try {
+                // Substitui imagens base64 muito longas por uma dica no JSON copiado se necessário, ou mantém se for URL
+                const exportData = {
+                    ...LOOK_DATA,
+                    mainImage: LOOK_DATA.mainImage.startsWith('data:') ? './foto-look-principal.jpg' : LOOK_DATA.mainImage,
+                    items: LOOK_DATA.items.map(it => ({
+                        ...it,
+                        image: it.image.startsWith('data:') ? `./foto-${it.id}.jpg` : it.image
+                    }))
+                };
+                const jsonText = `const LOOK_DATA = ${JSON.stringify(exportData, null, 4)};`;
+
+                const ta = document.createElement('textarea');
+                ta.value = jsonText;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+
+                const lbl = document.getElementById('copyJsonLabel');
+                lbl.textContent = 'JSON Copiado!';
+                showToast('LOOK_DATA copiado! Cole no código antes de publicar.');
+                setTimeout(() => { lbl.textContent = 'Copiar JSON (LOOK_DATA)'; }, 2200);
+            } catch (err) {
+                console.error('Erro ao copiar JSON:', err);
+            }
+        });
+
+        // Toast helper
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', renderPage);
+    </script>
+</body>
+</html>
