@@ -145,7 +145,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="space-y-1">
                 <p class="text-xs text-charcoal/70">
-                    Alguns links são de afiliada — você não paga nada a mais por isso.
+                    Alguns links são de afiliada — você não paga nada a mais por isso. As imagens de referência ilustram o estilo; confira as fotos e características reais na loja.
                 </p>
                 <p class="text-[11px] text-taupe">
                     © 2026 The Edit. Todos os direitos reservados.
@@ -262,7 +262,7 @@
             description: "Combinação casual com moletom, jeans wide leg escuro e acessórios pretos.",
             // Cole a URL da sua foto do look (ex: "./look-01.jpg" ou link hospedado).
             // Deixe "" (vazio) para exibir o placeholder editorial padrão.
-            mainImage: "",
+            mainImage: "./assets/look-casual-chic.webp",
             items: [
                 {
                     id: "sueter",
@@ -381,6 +381,19 @@
         // =========================================================================
         // RENDERIZAÇÃO DA PÁGINA
         // =========================================================================
+        // Recortes da imagem editorial, não fotografias oficiais de produtos.
+        const REFERENCE_CROPS = {
+            sueter: [184, 54, 0],
+            jeans: [187, 57, 69],
+            bolsa: [236, 0, 38],
+            sapatilha: [265, 100, 62],
+            oculos: [418, 91, 0]
+        };
+        function referenceThumb(item) {
+            const crop = REFERENCE_CROPS[item.id];
+            if (!crop) return getItemIconSVG(item.iconType);
+            return '<div role="img" aria-label="Imagem de referência da peça" class="w-full h-full" style="background-image:url(./assets/look-casual-chic.webp);background-size:'+crop[0]+'% auto;background-position:'+crop[1]+'% '+crop[2]+'%;background-repeat:no-repeat;"></div>';
+        }
         function renderPage() {
             // Cabeçalho e detalhes do look
             document.getElementById('headerLookPillText').textContent = LOOK_DATA.pill;
@@ -395,6 +408,7 @@
                     <img src="${LOOK_DATA.mainImage}" alt="${LOOK_DATA.title}"
                         class="w-full h-full object-cover object-center"
                         onerror="this.parentElement.innerHTML = getMainLookPlaceholderSVG()">
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs text-charcoal">Imagem de inspiração</span>
                 `;
             } else {
                 mainImgContainer.innerHTML = getMainLookPlaceholderSVG();
@@ -405,7 +419,7 @@
             itemsList.innerHTML = LOOK_DATA.items.map((item, idx) => {
                 const thumbHTML = item.image && item.image.trim() !== ''
                     ? `<img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML = getItemIconSVG('${item.iconType}')">`
-                    : getItemIconSVG(item.iconType);
+                    : referenceThumb(item);
 
                 const safeUrl = item.url && /^https:\/\//i.test(item.url) ? item.url : "#"; const ready = safeUrl !== "#" && new URL(safeUrl).pathname !== "/";
 
@@ -430,6 +444,7 @@
                             <p class="text-xs sm:text-sm text-charcoal/65 mt-0.5 line-clamp-2">
                                 ${item.note}
                             </p>
+                            ${!item.image ? '<p class="text-[10px] text-taupe mt-1">Imagem de referência</p>' : ''}
                         </div>
 
                         <!-- Botão Comprar -->
@@ -616,7 +631,7 @@
  const product = LOOK_DATA.items.find(i => i.id === params.get('produto'));
  const main = document.querySelector('main');
  const esc = x => String(x || '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const card = i => '<a class="block bg-white border border-sand p-5 rounded-xl" href="?produto='+encodeURIComponent(i.id)+'"><div class="aspect-square bg-cream flex items-center justify-center mb-4">'+(i.image && /^https:\/\//i.test(i.image)?'<img class="w-full h-full object-cover" src="'+esc(i.image)+'" alt="'+esc(i.title)+'">':getItemIconSVG(i.iconType))+'</div><small class="uppercase tracking-widest text-taupe">'+esc(i.store)+'</small><h2 class="font-serif text-xl mt-2">'+esc(i.title)+'</h2><p class="text-sm mt-2">'+esc(i.note)+'</p></a>';
+ const card = i => '<a class="block bg-white border border-sand p-5 rounded-xl" href="?produto='+encodeURIComponent(i.id)+'"><div class="aspect-square bg-cream flex items-center justify-center mb-4">'+(i.image && /^https:\/\//i.test(i.image)?'<img class="w-full h-full object-cover" src="'+esc(i.image)+'" alt="'+esc(i.title)+'">':referenceThumb(i))+'</div><small class="uppercase tracking-widest text-taupe">'+esc(i.store)+'</small><h2 class="font-serif text-xl mt-2">'+esc(i.title)+'</h2><p class="text-sm mt-2">'+esc(i.note)+'</p>'+(!i.image?'<p class="text-xs text-taupe mt-2">Imagem de referência</p>':'')+'</a>';
  if(product){
  const valid = /^https:\/\//i.test(product.url) && new URL(product.url).pathname !== '/';
  document.title = product.title+' | The Edit';
